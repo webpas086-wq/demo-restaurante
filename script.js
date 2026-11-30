@@ -9,7 +9,7 @@ if (subtitulo) {
     : 'Cerrado por ahora. Abrimos a las 12:00.';
 }
 
-// Botón flotante de WhatsApp
+// Widget flotante de WhatsApp (negro)
 function crearBotonWhatsApp() {
   const numero = '5260000000000';
   const mensaje = abierto
@@ -19,10 +19,11 @@ function crearBotonWhatsApp() {
   const estilo = document.createElement('style');
   estilo.textContent = `
     .wa-widget{position:fixed;right:18px;bottom:18px;z-index:99;display:flex;align-items:center;gap:10px;text-decoration:none;}
-    .wa-etiqueta{background:#fff;color:#222;padding:8px 14px;border-radius:20px;font:600 14px system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.2);}
-    .wa-circulo{width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3);animation:wa-pulso 2s infinite;}
-    .wa-circulo svg{width:34px;height:34px;fill:#fff;}
-    @keyframes wa-pulso{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6);}70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+    .wa-etiqueta{background:#111;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px system-ui,sans-serif;letter-spacing:.2px;box-shadow:0 6px 18px rgba(0,0,0,.35);border:1px solid #2a2a2a;}
+    .wa-circulo{position:relative;width:62px;height:62px;border-radius:50%;background:#000;border:1px solid #333;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .2s;animation:wa-pulso 2.4s infinite;}
+    .wa-widget:hover .wa-circulo,.wa-widget:active .wa-circulo{transform:scale(1.08);}
+    .wa-circulo svg{width:32px;height:32px;fill:#fff;}
+    @keyframes wa-pulso{0%{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 0 rgba(255,255,255,.35);}70%{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 16px rgba(255,255,255,0);}100%{box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 0 rgba(255,255,255,0);}}
   `;
   document.head.appendChild(estilo);
 
